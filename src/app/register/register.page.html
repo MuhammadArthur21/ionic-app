@@ -1,0 +1,35 @@
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center background-pattern">
+  <div class="card-register-container">
+    <ion-card class="ion-no-margin shadow-card">
+      <ion-card-header>
+        <ion-card-title class="ion-text-center title-font">Daftar Akun</ion-card-title>
+        <ion-card-subtitle class="ion-text-center subtitle-font">Bergabung dan mulai sekarang</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content class="ion-padding-v3">
+        <ion-item class="input-item-rounded">
+          <ion-input label="Email" [(ngModel)]="email" label-placement="floating" type="email"
+            placeholder="Masukkan email Anda"></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item-rounded">
+          <ion-input label="Kata Sandi" [(ngModel)]="password" label-placement="floating" type="password"
+            placeholder="Buat kata sandi"></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item-rounded">
+          <ion-input label="Konfirmasi Kata Sandi" [(ngModel)]="confirmPassword" label-placement="floating"
+            type="password" placeholder="Ulangi kata sandi Anda"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" class="register-button-wide" (click)="register()">
+          Daftar Sekarang
+        </ion-button>
+
+        <p class="ion-text-center account-link-text">
+          Sudah punya akun? <a routerLink="/login">Masuk</a>
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

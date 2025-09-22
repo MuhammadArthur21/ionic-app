@@ -1,21 +1,30 @@
-<ion-content [fullscreen]="true">
-  <div class="card-login">
-    <ion-card>
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center background-pattern">
+  <div class="card-login-container">
+    <ion-card class="ion-no-margin shadow-card">
       <ion-card-header>
-        <ion-card-title>Login</ion-card-title>
+        <ion-card-title class="ion-text-center title-font">Masuk</ion-card-title>
+        <ion-card-subtitle class="ion-text-center subtitle-font">Selamat datang kembali</ion-card-subtitle>
       </ion-card-header>
 
-      <ion-card-content>
-        <ion-item>
-          <ion-input label="Email" [(ngModel)]="email" labelPlacement="floating" placeholder="Enter your email"></ion-input>
+      <ion-card-content class="ion-padding-v3">
+        <ion-item class="input-item-rounded">
+          <ion-input label="Email" [(ngModel)]="email" label-placement="floating" type="email"
+            placeholder="Masukkan email Anda"></ion-input>
         </ion-item>
-        <ion-item>
-          <ion-input label="Password" [(ngModel)]="password" labelPlacement="floating" placeholder="Enter your password"
-            type="password"></ion-input>
-        </ion-item>
-        <ion-button class="login" expand="block" (click)="login()">Login</ion-button>
-      </ion-card-content>
 
+        <ion-item class="input-item-rounded">
+          <ion-input label="Kata Sandi" [(ngModel)]="password" label-placement="floating" type="password"
+            placeholder="Masukkan kata sandi Anda"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" class="login-button-wide" (click)="login()">
+          Masuk
+        </ion-button>
+
+        <p class="ion-text-center account-link-text">
+          Belum punya akun? <a routerLink="/register">Daftar</a>
+        </p>
+      </ion-card-content>
     </ion-card>
   </div>
 </ion-content>
