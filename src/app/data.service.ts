@@ -24,4 +24,22 @@ export class DataService {
       });
     });
   }
+
+  // Delete a point
+  deletePoint(key: string) {
+    const pointRef = ref(database, `points/${key}`);
+    return remove(pointRef);
+  }
+
+  // Get a single point
+  getPoint(key: string) {
+    const pointRef = ref(database, `points/${key}`);
+    return get(pointRef);
+  }
+
+  // Update a point
+  updatePoint(key: string, point: { name: string, coordinates: string }) {
+    const pointRef = ref(database, `points/${key}`);
+    return update(pointRef, point);
+  }
 }

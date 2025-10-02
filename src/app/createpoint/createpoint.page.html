@@ -1,9 +1,12 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/maps"></ion-back-button>
+      <ion-back-button defaultHref="/map"></ion-back-button>
     </ion-buttons>
-    <ion-title>createpoint</ion-title>
+    <ion-title>
+      <ion-icon [name]="pointId ? 'create-outline' : 'add-circle-outline'"></ion-icon>
+      {{ title }}
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 

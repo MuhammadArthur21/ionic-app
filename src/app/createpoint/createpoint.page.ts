@@ -3,10 +3,11 @@ import { NavController, AlertController } from '@ionic/angular';
 import { DataService } from '../data.service';
 import * as L from 'leaflet';
 import { icon, Marker } from 'leaflet';
+import { ActivatedRoute } from '@angular/router';
 
-const iconRetinaUrl = 'assets/marker-icon-2x.png';
-const iconUrl = 'assets/marker-icon.png';
-const shadowUrl = 'assets/marker-shadow.png';
+const iconRetinaUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png';
+const iconUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png';
+const shadowUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png';
 const iconDefault = icon({
   iconRetinaUrl,
   iconUrl,
@@ -30,14 +31,28 @@ export class CreatepointPage implements OnInit {
 
   name = '';
   coordinates = '';
+  pointId: string | null = null;
+  title = 'Create Point';
 
   private navCtrl = inject(NavController);
   private alertCtrl = inject(AlertController);
   private dataService = inject(DataService);
+  private route = inject(ActivatedRoute);
 
   constructor() { }
 
   ngOnInit() {
+    this.pointId = this.route.snapshot.paramMap.get('id');
+    if (this.pointId) {
+      console.log('Entering edit mode. Point ID:', this.pointId);
+      this.title = 'Edit Point';
+      this.dataService.getPoint(this.pointId).then(snapshot => {
+        const point = snapshot.val();
+        this.name = point.name;
+        this.coordinates = point.coordinates;
+      });
+    }
+
     setTimeout(() => {
       this.map = L.map('mapcreate').setView([-7.7956, 110.3695], 13);
 
@@ -93,10 +108,13 @@ export class CreatepointPage implements OnInit {
   async save() {
     if (this.name && this.coordinates) {
       try {
-        await this.dataService.savePoint({ name: this.name, coordinates: this.coordinates });
+        if (this.pointId) {
+          await this.dataService.updatePoint(this.pointId, { name: this.name, coordinates: this.coordinates });
+        } else {
+          await this.dataService.savePoint({ name: this.name, coordinates: this.coordinates });
+        }
         // back to route maps
-        this.navCtrl.navigateBack('/maps');
-        this.navCtrl.back
+        this.navCtrl.navigateBack('/map');
       } catch (error: any) {
         const alert = await this.alertCtrl.create({
           header: 'Save Failed',

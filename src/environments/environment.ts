@@ -6,12 +6,13 @@ export const environment = {
   production: false,
 
   firebaseConfig: {
-    apiKey: 'AIzaSyDUSYwFHB3VcXNNn7yuheokBkkU4GOBal0',
-    authDomain: 'pgpbl-ion.firebaseapp.com',
-    projectId: 'pgpbl-ion',
-    storageBucket: 'pgpbl-ion.firebasestorage.app',
-    messagingSenderId: '519248307536',
-    appId: '1:519248307536:web:9733e23ddc5b9a8e793855',
+    apiKey: "AIzaSyCTgx9shmgdPBgnPEQsorDTZ4_9VlHTrPc",
+    authDomain: "pgpbl-ionic1-41868.firebaseapp.com",
+    databaseURL: "https://pgpbl-ionic1-41868-default-rtdb.firebaseio.com",
+    projectId: "pgpbl-ionic1-41868",
+    storageBucket: "pgpbl-ionic1-41868.firebasestorage.app",
+    messagingSenderId: "800084677627",
+    appId: "1:800084677627:web:abc53a9c025ad42db9f15e"
   },
 };
 
